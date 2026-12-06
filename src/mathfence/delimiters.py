@@ -98,7 +98,13 @@ def convert(text: str, regions: tuple[Region, ...], *, streaming: bool = False) 
             raw_body = text[m.end() : k]
             source = text[m.start() : end]
             after = text[end] if end < len(text) else ""
-            replacement, kind, rule = _rewrite(raw_body, after, display)
+            # An inline result directly followed by "$" (or by another bracket
+            # pair that becomes "$") would glue two dollars together; a space
+            # keeps the boundary, and the dollar judge sees that space too.
+            pad = not display and _touches_dollar(text, end)
+            replacement, kind, rule = _rewrite(raw_body, " " if pad else after, display)
+            if replacement is not None and pad:
+                replacement += " "
             pos = end
             if replacement is None:
                 if raw_body.strip():
@@ -115,6 +121,15 @@ def convert(text: str, regions: tuple[Region, ...], *, streaming: bool = False) 
             raws.append(Raw(m.start(), source, "convert", kind, rule))
     out.append(text[last:])
     return Converted("".join(out), edits, raws, display_starts)
+
+
+def _touches_dollar(text: str, end: int) -> bool:
+    """True if the text at ``end`` is a ``$`` or an unescaped ``\\(`` / ``\\[``."""
+    if end >= len(text):
+        return False
+    if text[end] == "$":
+        return True
+    return text[end] == "\\" and text[end + 1 : end + 2] in ("(", "[")
 
 
 def _rewrite(raw_body: str, after: str, display: bool) -> tuple[str | None, str, str]:

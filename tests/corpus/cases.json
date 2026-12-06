@@ -702,6 +702,24 @@
    "src": "Funding of $2.5 billion and $300 million.",
    "expect": [],
    "verbatim": []
+  },
+  {
+   "id": "adj-paren-paren",
+   "src": "Vectors \\(a\\)\\(b\\) here.",
+   "expect": ["a", "b"],
+   "verbatim": []
+  },
+  {
+   "id": "adj-paren-bracket",
+   "src": "see \\(x\\)\\[y\\]",
+   "expect": ["x", "y"],
+   "verbatim": []
+  },
+  {
+   "id": "adj-paren-price",
+   "src": "cost \\(a\\)$5 total",
+   "expect": ["a"],
+   "verbatim": []
   }
  ]
 }
