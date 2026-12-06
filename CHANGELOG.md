@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.1.4] - 2026-12-06
+
+### Fixed
+- `\(a\)\(b\)`, `\(x\)\[y\]` and `\(a\)$5` no longer lose all their math: a space is kept after a converted inline formula that is directly followed by `$` or another bracket pair.
+
 ## [0.1.3]
 
 ### Changed
