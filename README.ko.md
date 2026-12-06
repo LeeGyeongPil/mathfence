@@ -203,7 +203,7 @@ Pay \$5 or \$6
 
 ## 흔한 지름길보다 나은가?
 
-`bench/compare.py` 는 같은 94건 말뭉치를 하나의 관대한 판정기(markdown-it-py 와 dollarmath 플러그인)로 네 가지 방식에 채점합니다.
+`bench/compare.py` 는 같은 97건 말뭉치를 하나의 관대한 판정기(markdown-it-py 와 dollarmath 플러그인)로 네 가지 방식에 채점합니다.
 
 ```bash
 uv run python bench/compare.py
@@ -215,10 +215,10 @@ uv run python bench/compare.py
 
 ```text
 approach              pass  score  broken  flicker
-no processing      40/94     0.43       0        3
-escape every $     33/94     0.35      13        0
-regex recipe       68/94     0.72      15        2
-mathfence          94/94     1.00       0        0
+no processing      40/97     0.41       0        3
+escape every $     33/97     0.34      13        0
+regex recipe       71/97     0.73      15        2
+mathfence          97/97     1.00       0        0
 ```
 
 주의해서 읽으세요. 말뭉치는 규칙을 만든 사람이 썼기 때문에 점수는 낙관적입니다. `regex recipe` 는 흔한 스니펫을 합친 것이며 특정 프로젝트의 복제가 아닙니다.

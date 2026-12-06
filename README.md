@@ -203,7 +203,7 @@ Pay \$5 or \$6
 
 ## Does it do better than the usual shortcuts?
 
-`bench/compare.py` scores four approaches on the same 94-case corpus with one lenient judge (markdown-it-py with its dollarmath plugin):
+`bench/compare.py` scores four approaches on the same 97-case corpus with one lenient judge (markdown-it-py with its dollarmath plugin):
 
 ```bash
 uv run python bench/compare.py
@@ -215,10 +215,10 @@ uv run python bench/compare.py
 
 ```text
 approach              pass  score  broken  flicker
-no processing      40/94     0.43       0        3
-escape every $     33/94     0.35      13        0
-regex recipe       68/94     0.72      15        2
-mathfence          94/94     1.00       0        0
+no processing      40/97     0.41       0        3
+escape every $     33/97     0.34      13        0
+regex recipe       71/97     0.73      15        2
+mathfence          97/97     1.00       0        0
 ```
 
 Read this with care: the corpus was written by the author of the rules, so the score is optimistic. `regex recipe` is a composite of common snippets, not a copy of any project.
